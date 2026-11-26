@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Proyectos | Inmobiliaria Horizonte{% endblock %}
+
+{% block content %}
+    <h2>{{ titulo }}</h2>
+    <p>{{ mensaje }}</p>
+
+    <p>
+        <a href="{% url 'inmuebles_app:proyecto_inmobiliario_create' %}">
+            + Crear proyecto inmobiliario
+        </a>
+        |
+        <a href="{% url 'inmuebles_app:seguimiento_create' %}">
+            + Crear seguimiento
+        </a>
+    </p>
+
+    <h3>Proyectos inmobiliarios registrados</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre del proyecto</th>
+                <th>Descripción</th>
+                <th>Fecha de creación</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for proyecto_inmobiliario in proyecto_inmobiliarios %}
+                <tr>
+                    <td>{{ proyecto_inmobiliario.nombre }}</td>
+                    <td>
+                        {{ proyecto_inmobiliario.descripcion|default:"Sin descripción disponible." }}
+                    </td>
+                    <td>
+                        {{ proyecto_inmobiliario.created_at|date:"d/m/Y" }}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">
+                        No hay proyectos registrados aún.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,1 @@
+Django>=5.2,<7.0\npsycopg[binary]>=3.2\nPillow>=11.0\n

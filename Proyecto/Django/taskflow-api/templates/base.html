@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Inmobiliaria Horizonte{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Inmobiliaria Horizonte </h1>
+        <h2> Asesoría y gestión de propiedades</h2>
+
+        <nav>
+            <a href="{% url 'inmuebles_app:home' %}">Inicio</a>
+            <a href="{% url 'inmuebles_app:proyecto_inmobiliario-list' %}">Proyectos</a>
+            <a href="{% url 'inmuebles_app:proyecto_inmobiliario_create' %}">Nuevo proyecto</a>
+            <a href="{% url 'inmuebles_app:seguimiento_create' %}">Nuevo seguimiento</a>
+            <a href="{% url 'inmuebles_app:sobre_nosotros' %}">Sobre nosotros</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Inmobiliaria Horizonte</p>
+    </footer>
+</body>
+</html>

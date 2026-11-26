@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Agentes</title>
+</head>
+<body>
+    <h1>Inmobiliaria</h1>
+    <h2>Listado de Agentes</h2>
+    {% if messages %}
+        {% for mensaje in messages %}
+            <p>{{ mensaje }}</p>
+        {% endfor %}
+    {% endif %}
+    <p>
+        <a href="{% url 'agente_create' %}">
+            Nuevo Agente
+        </a>
+     <button><a href="{% url 'inmueble_list' %}">Lista de Inmuebles</a></button>
+
+
+    <button><a href="{% url 'home' %}">Atrás</a></button>
+    </p>
+
+
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Nacionalidad</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for agente in agentes %}
+                <tr>
+                    <td>{{ agente.id }}</td>
+                    <td>{{ agente.nombre }}</td>
+                    <td>{{ agente.apellido }}</td>
+                    <td>{{ agente.nacionalidad }}</td>
+                    <td>
+                        <a href="{% url 'agente_update' agente.pk %}">Editar</a>
+                        {%if perms.catalogo.delete_agente%}
+                        <a href="{% url 'agente_delete' agente.pk %}">Eliminar</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">
+                        No existen agentes registrados.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

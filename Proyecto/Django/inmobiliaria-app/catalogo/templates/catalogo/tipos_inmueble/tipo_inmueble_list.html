@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de categorías</title>
+</head>
+<body>
+    <h1>Inmobiliaria</h1>
+    <h2>Listado de categorías</h2>
+    {% if messages %}
+        {% for mensaje in messages %}
+            <p>{{ mensaje }}</p>
+        {% endfor %}
+    {% endif %}
+    <p>
+        <a href="{% url 'tipo_inmueble_create' %}">
+            Nueva categoría
+        </a>
+     <button><a href="{% url 'inmueble_list' %}">Lista de Inmuebles</a></button>
+
+
+    <button><a href="{% url 'home' %}">Atrás</a></button>
+    </p>
+
+
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tipo_inmueble in tipos_inmueble %}
+                <tr>
+                    <td>{{ tipo_inmueble.id }}</td>
+                    <td>{{ tipo_inmueble.nombre }}</td>
+                    <td>{{ tipo_inmueble.descripcion }}</td>
+                    <td>
+                        <a href="{% url 'tipo_inmueble_update' tipo_inmueble.pk %}">Editar</a>
+                        <a href="{% url 'tipo_inmueble_delete' tipo_inmueble.pk %}">Eliminar</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">
+                        No existen categorías registradas.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

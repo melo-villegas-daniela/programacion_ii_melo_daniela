@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+</head>
+<body>
+    <h1>Inicio</h1>
+    <p>Bienvenido Sr(a). {{request.user.username}} a la aplicación de gestión de inmuebles.</p>
+    <p>Desde aqui puedes gestionar los inmuebles de la inmobiliaria.</p>
+    <h2>Menu Principal</h2>
+    <ul>
+        <li><a href="{% url 'inmueble_list' %}">Lista de Inmuebles</a></li>
+        <li><a href="{% url 'tipo_inmueble_list' %}">Lista de Tipos de inmueble</a></li>
+        <li><a href="{% url 'agente_list' %}">Lista de Agentes</a></li>
+    </ul>
+    <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Cerrar sesión</button>
+    </form>
+</body>
+</html>

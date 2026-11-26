@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de inmuebles</title>
+</head>
+<body>
+    <h1>lista de inmuebles</h1>
+    {%if messages %}
+        <ul>
+            {% for mensaje in messages %}
+                <li>{{ mensaje }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <button><a href="{% url 'tipo_inmueble_list' %}">Volver a Tipos de inmueble</a></button>
+
+    <button><a href="{% url 'create_inmueble' %}">Crear Nuevo Inmueble</a></button>
+
+    <button><a href="{% url 'home' %}">Atrás</a></button>
+    <h2>Buscar Inmuebles</h2>
+    <form method="GET">
+        <p>
+            <label for="pista">Buscar por título, agente o categoría:</label>
+            <input type="text" name="pista" id="pista" value="{{ pista }}">
+
+        </p>
+        <p> 
+            <label for="tipo_inmueble" >
+                TipoInmueble
+            </label>
+            <select id="tipo_inmueble" name="tipo_inmueble">
+                <option value="">Todas las tipos_inmueble</option>
+                {% for tipo_inmueble in tipos_inmueble %}
+                    <option value="{{ tipo_inmueble.id }}" 
+                    {% if tipo_inmueble.id|stringformat:"s" == tipo_inmueble_id %}selected{% endif %}>
+                        {{ tipo_inmueble.nombre }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <button type="submit">Buscar</button>
+    </form>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Agente</th>
+                <th>Fecha de Publicacion</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inmueble in inmuebles %}
+                <tr>
+                    <td>{{ inmueble.titulo }}</td>
+                    <td>{{ inmueble.agente }}</td>
+                    <td>{{ inmueble.fecha_publicacion }}</td>
+                    <td>
+                        <a href="{% url 'update_inmueble' inmueble.pk %}">Editar</a>
+                        {% if perms.catalogo.delete_inmueble %}
+                            <a href="{% url 'delete_inmueble' inmueble.pk %}">Eliminar</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No hay inmuebles disponibles.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td total colspan="3">Total de inmuebles: {{ inmuebles|length }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>
