@@ -10,6 +10,7 @@ class Equipo(models.Model):
     codigo = fields.Char(string='Código de inventario')
     categoria = fields.Selection([
         ('laptop', 'Laptop'),
+        ('impresora', 'Impresora'),
         ('proyector', 'Proyector'),
         ('camara', 'Cámara'),
         ('otro', 'Otro'),
