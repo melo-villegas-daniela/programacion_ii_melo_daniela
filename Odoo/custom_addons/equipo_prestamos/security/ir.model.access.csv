@@ -1,4 +1,4 @@
-
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_equipo_prestamos_equipo,access_equipo_prestamos_equipo,model_equipo_prestamos_equipo,base.group_user,1,1,1,1
 access_equipo_marca,access_equipo_marca,model_equipo_marca,base.group_user,1,1,1,1
+access_inmuebles_propiedad,access_inmuebles_propiedad,model_inmuebles_propiedad,base.group_user,1,1,1,1access_inmuebles_propiedad,access_inmuebles_propiedad,model_inmuebles_propiedad,base.group_user,1,1,1,1
