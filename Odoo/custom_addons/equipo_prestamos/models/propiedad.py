@@ -3,7 +3,7 @@ from odoo import fields, models
 
 
 class Propiedad(models.Model):
-    _name = 'inmuebles.propiedad'
+    _name = 'equipo.prestamos.propiedad'
     _description = 'Propiedades disponibles'
 
     name = fields.Char(string='Nombre', required=True)

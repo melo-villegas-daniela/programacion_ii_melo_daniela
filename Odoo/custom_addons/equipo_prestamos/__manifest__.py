@@ -22,8 +22,11 @@ Long description of module's purpose
     # always loaded
     'data': [
         'security/ir.model.access.csv',
-        'views/views.xml',
         'views/equipo_views.xml',
+        'views/marca_views.xml',
+        'views/propiedad_views.xml',
+        'views/prestamo_views.xml',
+        'views/etiqueta_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
