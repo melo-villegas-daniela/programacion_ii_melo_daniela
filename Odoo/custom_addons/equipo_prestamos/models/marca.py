@@ -2,8 +2,8 @@
 from odoo import fields, models
 
 
-class EquipoMarca(models.Model):
-    _name = 'equipo.marca'
+class Marca(models.Model):
+    _name = 'equipo.prestamos.marca'
     _description = 'Marca del equipo'
 
     name = fields.Char(string='Nombre', required=True)

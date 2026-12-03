@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: tabla de propiedades -->
+    <record id="equipo_prestamos_propiedad_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.propiedad.view.list</field>
+        <field name="model">equipo.prestamos.propiedad</field>
+        <field name="arch" type="xml">
+            <list string="Propiedades">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="categoria"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: ficha de la propiedad -->
+    <record id="equipo_prestamos_propiedad_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.propiedad.view.form</field>
+        <field name="model">equipo.prestamos.propiedad</field>
+        <field name="arch" type="xml">
+            <form string="Propiedad">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Ej. Casa Familiar"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="codigo"
+                                   placeholder="PROP-0001"/>
+                            <field name="categoria"/>
+                        </group>
+                        <group>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: abrir el modelo de propiedades -->
+    <record id="action_equipo_prestamos_propiedad" model="ir.actions.act_window">
+        <field name="name">Propiedades</field>
+        <field name="res_model">equipo.prestamos.propiedad</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera propiedad para empezar a gestionar inmuebles.
+            </p>
+            <p>
+                Registra y administra las propiedades disponibles,
+                sus categorías y estados.
+            </p>
+        </field>
+    </record>
+
+<!-- Menú de propiedades -->
+<menuitem id="menu_equipo_prestamos_propiedad"
+          name="Propiedades"
+          parent="menu_equipo_prestamos_root"
+          action="action_equipo_prestamos_propiedad"
+          sequence="40"/>
+
+
+</odoo>

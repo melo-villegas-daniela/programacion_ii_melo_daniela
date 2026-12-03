@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de préstamos -->
+    <record id="prestamo_prestamos_prestamo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.list</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <list string="Préstamos">
+                <field name="equipo_id"/>
+                <field name="solicitante_id"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_devolucion_esperada"/>
+                <field name="fecha_devolucion_real"/>
+                <field name="estado"/>
+                <field name="etiqueta_ids" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_prestamos_prestamo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.form</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <form string="Préstamo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="equipo_id"/>
+                        <h1>
+                            <field name="equipo_id" placeholder="Selecciona un equipo"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Información del préstamo">
+                            <field name="solicitante_id"/>
+                            <field name="fecha_prestamo"/>
+                            <field name="estado"/>
+                        </group>
+
+                        <group string="Devolución">
+                            <field name="fecha_devolucion_esperada"/>
+                            <field name="fecha_devolucion_real"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="etiqueta_ids"
+                               widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_prestamo" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">equipo.prestamos.prestamo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer préstamo para empezar a gestionar los equipos.
+            </p>
+            <p>
+                Un prestamo permite el uso de un equipo a un usuraio: Prestamo Equipos.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Menú hoja -->
+    <menuitem id="menu_equipo_prestamos_prestamo"
+          name="Préstamos"
+          parent="menu_equipo_prestamos_root"
+          action="action_equipo_prestamos_prestamo"
+          sequence="30"/>
+
+</odoo>
