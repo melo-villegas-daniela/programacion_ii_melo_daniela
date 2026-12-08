@@ -27,6 +27,9 @@ Long description of module's purpose
         'views/propiedad_views.xml',
         'views/prestamo_views.xml',
         'views/etiqueta_views.xml',
+        'views/caracteristica_views.xml',
+        'views/contrato_views.xml',
+
     ],
     # only loaded in demonstration mode
     'demo': [

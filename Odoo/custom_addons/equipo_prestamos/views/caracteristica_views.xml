@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: tabla de características -->
+    <record id="equipo_prestamos_caracteristica_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.caracteristica.view.list</field>
+        <field name="model">equipo.prestamos.caracteristica</field>
+        <field name="arch" type="xml">
+            <list string="Características">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="descripcion"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: ficha de una característica -->
+    <record id="equipo_prestamos_caracteristica_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.caracteristica.view.form</field>
+        <field name="model">equipo.prestamos.caracteristica</field>
+        <field name="arch" type="xml">
+            <form string="Característica">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Piscina"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="CAR-0001"/>
+                            <field name="descripcion"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Propiedades">
+                            <field name="propiedad_ids">
+                                <list>
+                                    <field name="codigo"/>
+                                    <field name="name"/>
+                                    <field name="categoria"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_caracteristica" model="ir.actions.act_window">
+        <field name="name">Características</field>
+        <field name="res_model">equipo.prestamos.caracteristica</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera característica.
+            </p>
+            <p>
+                Las características permiten identificar los servicios y atributos de las propiedades inmobiliarias.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Menú -->
+    <menuitem id="menu_equipo_prestamos_caracteristica"
+              name="Características"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_caracteristica"
+              sequence="30"/>
+
+</odoo>
