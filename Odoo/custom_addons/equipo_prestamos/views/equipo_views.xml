@@ -38,6 +38,7 @@
                         <group>
                             <field name="categoria"/>
                             <field name="estado"/>
+                            <field name="marca_id"/>
                         </group>
                     </group>
                 </sheet>

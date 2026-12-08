@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: tabla de contratos -->
+    <record id="equipo_prestamos_contrato_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.contrato.view.list</field>
+        <field name="model">equipo.prestamos.contrato</field>
+        <field name="arch" type="xml">
+            <list string="Contratos">
+                <field name="propiedad_id"/>
+                <field name="arrendatario_id"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="precio_mensual"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: ficha de un contrato -->
+    <record id="equipo_prestamos_contrato_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.contrato.view.form</field>
+        <field name="model">equipo.prestamos.contrato</field>
+        <field name="arch" type="xml">
+            <form string="Contrato">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="propiedad_id" placeholder="Seleccionar propiedad"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="propiedad_id"/>
+                            <field name="arrendatario_id"/>
+                            <field name="estado"/>
+                        </group>
+                        <group>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="precio_mensual"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Observaciones">
+                            <field name="observaciones"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_contrato" model="ir.actions.act_window">
+        <field name="name">Contratos</field>
+        <field name="res_model">equipo.prestamos.contrato</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer contrato de arrendamiento.
+            </p>
+            <p>
+                Registra los contratos de alquiler relacionando una propiedad con su arrendatario.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Menú -->
+    <menuitem id="menu_equipo_prestamos_contrato"
+              name="Contratos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_contrato"
+              sequence="40"/>
+
+</odoo>

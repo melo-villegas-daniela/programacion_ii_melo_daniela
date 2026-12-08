@@ -24,5 +24,10 @@ class Equipo(models.Model):
     prestamo_ids = fields.One2many(
     comodel_name='equipo.prestamos.prestamo',
     inverse_name='equipo_id',
-    string='Historial de préstamos',
-)
+    string='Historial de préstamos')
+
+    marca_id = fields.Many2one(
+        comodel_name='equipo.prestamos.marca',
+        string='Marca', 
+        ondelete='restrict',
+        index=True)

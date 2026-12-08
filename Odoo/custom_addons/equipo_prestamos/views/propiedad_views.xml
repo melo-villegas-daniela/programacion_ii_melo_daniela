@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- ① Vista de lista: tabla de propiedades -->
+    <!-- ① Vista de lista: cómo se ve la tabla de propiedades -->
     <record id="equipo_prestamos_propiedad_view_list" model="ir.ui.view">
         <field name="name">equipo.prestamos.propiedad.view.list</field>
         <field name="model">equipo.prestamos.propiedad</field>
@@ -10,12 +10,15 @@
                 <field name="codigo"/>
                 <field name="name"/>
                 <field name="categoria"/>
+                <field name="direccion"/>
+                <field name="superficie"/>
+                <field name="precio_alquiler"/>
                 <field name="estado"/>
             </list>
         </field>
     </record>
 
-    <!-- ② Vista de formulario: ficha de la propiedad -->
+    <!-- ② Vista de formulario: ficha de una propiedad -->
     <record id="equipo_prestamos_propiedad_view_form" model="ir.ui.view">
         <field name="name">equipo.prestamos.propiedad.view.form</field>
         <field name="model">equipo.prestamos.propiedad</field>
@@ -25,27 +28,48 @@
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
-                            <field name="name"
-                                   placeholder="Ej. Casa Familiar"/>
+                            <field name="name" placeholder="Ej. Casa en Quito"/>
                         </h1>
                     </div>
 
                     <group>
                         <group>
-                            <field name="codigo"
-                                   placeholder="PROP-0001"/>
+                            <field name="codigo" placeholder="PROP-0001"/>
                             <field name="categoria"/>
+                            <field name="estado"/>
+                            <field name="direccion"/>
                         </group>
                         <group>
-                            <field name="estado"/>
+                            <field name="superficie"/>
+                            <field name="precio_alquiler"/>
+                            <field name="numero_habitaciones"/>
+                            <field name="numero_banos"/>
                         </group>
                     </group>
+
+                    <notebook>
+                        <page string="Características">
+                            <field name="caracteristica_ids" widget="many2many_tags"/>
+                        </page>
+
+                        <page string="Historial de contratos">
+                            <field name="contrato_ids">
+                                <list>
+                                    <field name="arrendatario_id"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_fin"/>
+                                    <field name="precio_mensual"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
 
-    <!-- ③ Acción: abrir el modelo de propiedades -->
+    <!-- ③ Acción -->
     <record id="action_equipo_prestamos_propiedad" model="ir.actions.act_window">
         <field name="name">Propiedades</field>
         <field name="res_model">equipo.prestamos.propiedad</field>
@@ -55,18 +79,16 @@
                 Crea tu primera propiedad para empezar a gestionar inmuebles.
             </p>
             <p>
-                Registra y administra las propiedades disponibles,
-                sus categorías y estados.
+                Una propiedad representa una casa, departamento, edificio o terreno disponible para alquiler.
             </p>
         </field>
     </record>
 
-<!-- Menú de propiedades -->
-<menuitem id="menu_equipo_prestamos_propiedad"
-          name="Propiedades"
-          parent="menu_equipo_prestamos_root"
-          action="action_equipo_prestamos_propiedad"
-          sequence="40"/>
-
+    <!-- ④ Menú -->
+    <menuitem id="menu_equipo_prestamos_propiedad"
+              name="Propiedades"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_propiedad"
+              sequence="20"/>
 
 </odoo>

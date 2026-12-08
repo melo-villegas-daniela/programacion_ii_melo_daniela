@@ -9,3 +9,4 @@ class Marca(models.Model):
     name = fields.Char(string='Nombre', required=True)
     codigo = fields.Char(string='Código de marca')
     descripcion = fields.Char(string='Descripción')
+    
