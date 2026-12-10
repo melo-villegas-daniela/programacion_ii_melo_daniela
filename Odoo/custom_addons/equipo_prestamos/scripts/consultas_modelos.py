@@ -1,4 +1,13 @@
-#Instancias de modelo+
+#Instancias de modelo
+
+from os import name
+
+from setuptools import Command
+
+from setuptools import Command
+
+from equipo_prestamos.models.equipo import Equipo
+
 
 Etiqueta=env['equipo.prestamos.etiqueta']
 
@@ -55,6 +64,8 @@ env.context
 env['equipo.prestamos.prestamo'].sudo().search_count([])
 
 #consultas
+Equipo.search_read([('estado','=','disponible')],['name','codigo','categoria'])
+
 Equipo.search([('estado','=','disponible')]) 
 Equipo.search([('estado','=','disponible'),('name', '=','nueva laptop')])
 Equipo.search([], order='name desc', limit=4, offset=2)
@@ -136,5 +147,43 @@ def dominio_equipos(categoria=None, solo_disponibles=False):
             filtro.append(('estado', '=', 'disponible'))
 	    return env['equipo.prestamos.equipo'].search(filtro)
 
+
+
+#CRUD
+#Create
+Etiqueta=env['equipo.prestamos.etiqueta']
+Etiqueta.create([{'name':'Equipo de oficina','codigo': 'eq011', 'descripcion':'descripcion equipos de oficina'},{'name':'Mesas de oficina','codigo': 'mesas', 'descripcion':'mesas para la UTE'}])
+env.cr.commit()
+
+From odoo import Command
+Equipo.create({
+		'name':'Monitor SAMSUNG 55 Pulgadas',
+		'codigo': 'mon021', 
+		'categoria':'otro',
+		'prestamo_ids':[
+			Command.create({'solicitante_id': 1, 'fecha_prestamo': '2026-12-01'}),
+			Command.create({'solicitante_id': 2, 'fecha_prestamo': '2026-12-12'})
+		]
+	}
+)
+env.cr.commit()
+
+
+#Update
+equipo=Equipo.browse(1)
+etiqueta.write({'name':'laptop ABC'})
+ env.cr.commit()
+
+Equipo.search([('categoria','=','otro')]).write({'estado':'mantenimiento'})
+env.cr.commit()
+
+#Delete
+etiqueta_para_eliminar=Etiqueta.browse(4)
+etiqueta_para_eliminar.unlink()
+
+Etiqueta.browse(4).exists()
+
+#Agregacion
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
 
 
