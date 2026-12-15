@@ -1,14 +1,5 @@
 #Instancias de modelo
 
-from os import name
-
-from setuptools import Command
-
-from setuptools import Command
-
-from equipo_prestamos.models.equipo import Equipo
-
-
 Etiqueta=env['equipo.prestamos.etiqueta']
 
 #Recuperar datos de la base de datos
@@ -185,5 +176,7 @@ Etiqueta.browse(4).exists()
 
 #Agregacion
 env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
-
-
+env['equipo.prestamos.prestamo']._read_group(domain=[('estado','!=','devuelto')],groupby=['solicitante_id','fecha_prestamo:month'],aggregates=['id:count'],)
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:avg']) #Promedio
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:min','dias_atraso:max']) 
