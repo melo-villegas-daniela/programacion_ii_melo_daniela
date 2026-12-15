@@ -4,3 +4,9 @@ Shell
 python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev
 Arrancar odoo
 python odoo/odoo-bin --config=odoo-dev.conf
+
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev < /home/dany/Documents/programacion_ii_melo_daniela/Odoo/custom_addons/equipo_prestamos/scripts/1_contar_equipos.py
+
+exec(open('/home/dany/Documents/programacion_ii_melo_daniela/Odoo/custom_addons/equipo_prestamos/scripts/2_listar_equipos.py').read())
+
+exec(open('/home/dany/Documents/programacion_ii_melo_daniela/Odoo/custom_addons/equipo_prestamos/scripts/3_poblar_equipos.py').read())
