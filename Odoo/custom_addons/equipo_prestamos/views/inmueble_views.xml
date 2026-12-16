@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de inmuebles -->
+    <record id="equipo_prestamos_inmueble_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.inmueble.view.list</field>
+        <field name="model">equipo.prestamos.inmueble</field>
+        <field name="arch" type="xml">
+            <list string="Inmuebles"
+                  decoration-success="estado == 'disponible'"
+                  decoration-muted="estado == 'vendido'"
+                  decoration-warning="estado == 'reservado'">
+                <field name="name"/>
+                <field name="direccion"/>
+                <field name="tipo"/>
+                <field name="estado" widget="badge"/>
+                <field name="precio"/>
+                <field name="area"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: cómo se ve la ficha de un inmueble -->
+    <record id="equipo_prestamos_inmueble_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.inmueble.view.form</field>
+        <field name="model">equipo.prestamos.inmueble</field>
+        <field name="arch" type="xml">
+            <form string="Inmueble">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Apto. Av. Libertador 1200"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="direccion" placeholder="Av. Libertador 1200"/>
+                        </group>
+                        <group>
+                            <field name="tipo"/>
+                            <field name="estado"/>
+                            <field name="precio"/>
+                            <field name="area"/>
+                            <field name="habitaciones"/>
+                            <field name="banos"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas.
+         El menú ④ la referencia por este id. -->
+    <record id="action_equipo_prestamos_inmueble" model="ir.actions.act_window">
+        <field name="name">Inmuebles</field>
+        <field name="res_model">equipo.prestamos.inmueble</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer inmueble para empezar a gestionar el portafolio.
+            </p>
+            <p>
+                Un inmueble es cualquier propiedad: un apartamento,
+                una casa, un local comercial o un terreno.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <menuitem id="menu_equipo_prestamos_inmueble"
+              name="Inmuebles"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_inmueble"
+              sequence="10"/>
+
+</odoo>   

@@ -29,6 +29,9 @@ Long description of module's purpose
         'views/etiqueta_views.xml',
         'views/caracteristica_views.xml',
         'views/contrato_views.xml',
+        'views/inmueble_views.xml',
+        'views/visita_views.xml',
+    
 
     ],
     # only loaded in demonstration mode

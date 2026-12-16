@@ -5,3 +5,5 @@ from . import prestamo
 from . import etiqueta
 from . import caracteristica
 from . import contrato
+from . import inmueble
+from . import visita
